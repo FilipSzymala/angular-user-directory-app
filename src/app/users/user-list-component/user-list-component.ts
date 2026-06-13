@@ -1,8 +1,9 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
 import { UserService } from '../user-service';
-import { toSignal } from '@angular/core/rxjs-interop';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { User } from '../user.model';
+import { debounceTime } from 'rxjs';
 
 @Component({
   selector: 'app-user-list-component',
@@ -14,16 +15,20 @@ export class UserListComponent {
   selectedUser = output<User>();
 
   private userService = inject(UserService);
+  protected users = toSignal(this.userService.getUsers(), { initialValue: [] as User[] });
+
   protected searchString = signal<string>('');
 
-  users = toSignal(this.userService.getUsers(), { initialValue: [] as User[] });
+  debouncedSearchString = toSignal(toObservable(this.searchString).pipe(debounceTime(500)));
 
   filteredUsers = computed<User[]>(() => {
-    if (!this.searchString()) {
+    const currentSearch = this.debouncedSearchString();
+
+    if (!currentSearch) {
       return this.users();
     }
 
-    const searchCriterion = this.searchString().trim().toLowerCase();
+    const searchCriterion = currentSearch.trim().toLowerCase();
 
     return this.users().filter((user) =>
       user.name.trim().toLowerCase().startsWith(searchCriterion),
