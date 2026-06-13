@@ -1,1 +1,8 @@
-<p>user-list-component works!</p>
+<input type="text" [(ngModel)]="searchString" class="border-2" />
+<ul>
+  @for (user of filteredUsers(); track user.id) {
+    <li>{{ user.email }} - {{ user.name }}</li>
+  } @empty {
+    <li>No users found</li>
+  }
+</ul>
