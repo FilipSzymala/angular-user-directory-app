@@ -1,4 +1,5 @@
-import { Component } from '@angular/core';
+import { Component, input } from '@angular/core';
+import { User } from '../user.model';
 
 @Component({
   selector: 'app-user-detail-component',
@@ -6,4 +7,6 @@ import { Component } from '@angular/core';
   templateUrl: './user-detail-component.html',
   styleUrl: './user-detail-component.css',
 })
-export class UserDetailComponent {}
+export class UserDetailComponent {
+  user = input.required<User | undefined>({ alias: 'user' });
+}

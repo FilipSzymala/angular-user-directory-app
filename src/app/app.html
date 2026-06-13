@@ -1,3 +1,4 @@
 <main class="main">
-  <router-outlet />
+  <app-user-list-component (selectedUser)="selectedUser.set($event)" />
+  <app-user-detail-component [user]="selectedUser()" />
 </main>

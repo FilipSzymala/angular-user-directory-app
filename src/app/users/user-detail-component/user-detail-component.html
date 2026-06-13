@@ -1,1 +1,10 @@
-<p>user-detail-component works!</p>
+<div>
+  @if (user(); as currentUser) {
+    <p>
+      {{ currentUser.name }} - {{ currentUser.email }} / {{ currentUser.phone }} at
+      {{ currentUser.company.name }}
+    </p>
+  } @else {
+    <p>No user selected</p>
+  }
+</div>
