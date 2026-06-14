@@ -1,4 +1,7 @@
-<main class="main">
+<main class="
+  container grid grid-cols-2 gap-4 justify-center mx-auto mt-20 p-8 border-2 rounded-lg
+  min-h-[calc(100dvh-200px)]
+  ">
   <app-user-list-component (selectedUser)="selectedUser.set($event)" />
   <app-user-detail-component [user]="selectedUser()" />
 </main>

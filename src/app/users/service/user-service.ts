@@ -8,7 +8,7 @@ import { User } from '../user.model';
 })
 export class UserService {
   private http = inject(HttpClient);
-  private readonly apiUrl = 'https://jsonplaceholder.ticode.com';
+  private readonly apiUrl = 'https://jsonplaceholder.typicode.com';
 
   error = signal<string | null>(null);
   isLoading = signal<boolean>(false);

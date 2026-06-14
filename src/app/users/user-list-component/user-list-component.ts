@@ -4,10 +4,12 @@ import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { User } from '../user.model';
 import { debounceTime } from 'rxjs';
+import { MatInputModule } from '@angular/material/input';
+import { MatList, MatListItem } from '@angular/material/list';
 
 @Component({
   selector: 'app-user-list-component',
-  imports: [FormsModule],
+  imports: [FormsModule, MatInputModule, MatList, MatListItem],
   templateUrl: './user-list-component.html',
   styleUrl: './user-list-component.css',
 })
