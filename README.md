@@ -1,59 +1,64 @@
-# UserDirectoryApp
+# User Directory App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+A modern, responsive User Directory application built with **Angular 21**. This application displays a list of users and allows you to view their detailed information, such as contact details, address, and company information.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **User List**: View a comprehensive list of users.
+- **User Details**: See detailed information for each user (Address, Company, Contact info).
+- **Modern UI**: Styled with **Tailwind CSS** and **Angular Material** for a responsive, clean, and accessible user interface.
+- **Testing**: Unit tests configured with **Vitest**.
+
+## Tech Stack
+
+- [Angular](https://angular.dev/) (v21)
+- [Tailwind CSS](https://tailwindcss.com/) (v4)
+- [Angular Material](https://material.angular.io/)
+- [Vitest](https://vitest.dev/)
+- TypeScript
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (v18 or higher recommended)
+- npm
+
+### Installation
+
+1. Navigate into the project directory (if not already there):
+   ```bash
+   cd user-directory-app
+   ```
+
+2. Install the project dependencies:
+   ```bash
+   npm install
+   ```
+
+### Development Server
+
+Run the development server to see the app in action:
 
 ```bash
+npm start
+# or
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
 
-## Code scaffolding
+### Build
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Run `npm run build` or `ng build` to build the project for production. The build artifacts will be stored in the `dist/` directory.
 
-```bash
-ng generate component component-name
-```
+### Running Tests
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+Run `npm test` or `ng test` to execute the unit tests via Vitest.
 
-```bash
-ng generate --help
-```
+## Project Structure Highlights
 
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `src/app/users/user.model.ts`: Defines the `User` interface structure, matching standard user data structures (including `Address` and `Company`).
+- `src/app/users/user-list-component/`: Displays the main directory list of users.
+- `src/app/users/user-detail-component/`: Displays the comprehensive detailed view for a selected user.
+- `src/app/users/service/`: Contains services handling data fetching and state management for user data.
