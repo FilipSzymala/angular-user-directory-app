@@ -1,20 +1,24 @@
-import { Component, computed, inject, output, signal } from '@angular/core';
+import { Component, computed, inject, input, output, signal } from '@angular/core';
 import { UserService } from '../service/user-service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { User } from '../user.model';
 import { debounceTime } from 'rxjs';
 import { MatInputModule } from '@angular/material/input';
-import { MatList, MatListItem } from '@angular/material/list';
+import { MatListModule } from '@angular/material/list';
+import { MatCardModule } from '@angular/material/card';
+import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 
 @Component({
   selector: 'app-user-list-component',
-  imports: [FormsModule, MatInputModule, MatList, MatListItem],
+  imports: [FormsModule, MatInputModule, MatListModule, MatCardModule, MatIconModule, MatDividerModule],
   templateUrl: './user-list-component.html',
   styleUrl: './user-list-component.css',
 })
 export class UserListComponent {
-  selectedUser = output<User>();
+  selectedUser = input<User | undefined>(undefined);
+  userSelected = output<User>();
 
   private userService = inject(UserService);
   protected users = toSignal(this.userService.getUsers(), { initialValue: [] as User[] });
@@ -41,7 +45,6 @@ export class UserListComponent {
   });
 
   selectUser(user: User) {
-    console.log(user);
-    this.selectedUser.emit(user);
+    this.userSelected.emit(user);
   }
 }

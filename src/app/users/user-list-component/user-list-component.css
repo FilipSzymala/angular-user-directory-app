@@ -1,0 +1,17 @@
+.custom-list-item {
+  transition: background-color 0.2s ease;
+  border-radius: 8px !important;
+  margin-bottom: 4px;
+}
+
+.custom-list-item:hover {
+  background-color: var(--mat-sys-surface-container-highest, rgba(0, 0, 0, 0.08)) !important;
+}
+
+.custom-list-item[activated="true"],
+.custom-list-item.mdc-list-item--activated {
+  background-color: var(--mat-sys-primary-container, #e0e7ff) !important;
+  color: var(--mat-sys-on-primary-container, #3730a3) !important;
+  font-weight: 500;
+  border-left: 4px solid var(--mat-sys-primary, #4f46e5);
+}
