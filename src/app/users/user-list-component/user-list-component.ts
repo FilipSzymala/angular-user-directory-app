@@ -1,5 +1,5 @@
 import { Component, computed, inject, output, signal } from '@angular/core';
-import { UserService } from '../user-service';
+import { UserService } from '../service/user-service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { User } from '../user.model';
@@ -16,10 +16,13 @@ export class UserListComponent {
 
   private userService = inject(UserService);
   protected users = toSignal(this.userService.getUsers(), { initialValue: [] as User[] });
+  protected isLoading = this.userService.isLoading;
 
   protected searchString = signal<string>('');
 
-  debouncedSearchString = toSignal(toObservable(this.searchString).pipe(debounceTime(500)));
+  debouncedSearchString = toSignal(toObservable(this.searchString).pipe(debounceTime(500)), {
+    initialValue: '',
+  });
 
   filteredUsers = computed<User[]>(() => {
     const currentSearch = this.debouncedSearchString();

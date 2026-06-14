@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable, signal } from '@angular/core';
-import { catchError, Observable, of, single } from 'rxjs';
-import { User } from './user.model';
+import { catchError, finalize, Observable, of, single } from 'rxjs';
+import { User } from '../user.model';
 
 @Injectable({
   providedIn: 'root',
@@ -11,9 +11,11 @@ export class UserService {
   private readonly apiUrl = 'https://jsonplaceholder.ticode.com';
 
   error = signal<string | null>(null);
+  isLoading = signal<boolean>(false);
 
   getUsers(): Observable<User[]> {
     this.error.set(null);
+    this.isLoading.set(true);
 
     return this.http.get<User[]>(this.apiUrl + '/users').pipe(
       catchError((err) => {
@@ -27,6 +29,7 @@ export class UserService {
 
         return of([] as User[]);
       }),
+      finalize(() => this.isLoading.set(false)),
     );
   }
 }

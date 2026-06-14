@@ -1,10 +1,14 @@
 <div>
   <input type="text" [(ngModel)]="searchString" class="border-2" />
   <ul>
-    @for (user of filteredUsers(); track user.id) {
-      <li (click)="selectUser(user)">{{ user.email }} - {{ user.name }}</li>
-    } @empty {
-      <li>No users found</li>
+    @if (!isLoading()) {
+      @for (user of filteredUsers(); track user.id) {
+        <li (click)="selectUser(user)">{{ user.email }} - {{ user.name }}</li>
+      } @empty {
+        <li>No users found</li>
+      }
+    } @else {
+      <p>Loading...</p>
     }
   </ul>
 </div>

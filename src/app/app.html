@@ -1,8 +1,4 @@
 <main class="main">
-  @defer {
-    <app-user-list-component (selectedUser)="selectedUser.set($event)" />
-  } @loading (minimum 1s) {
-    <p>Loading...</p>
-  }
+  <app-user-list-component (selectedUser)="selectedUser.set($event)" />
   <app-user-detail-component [user]="selectedUser()" />
 </main>
